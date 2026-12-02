@@ -1,6 +1,6 @@
 # 인수인계 (handoff.md)
 
-_최종 갱신: 2026-12-02 · 세션 2 (1기 기획안 ①콘텐츠: 단어형 확정, 1주차 미검증 소리 AI 시험 완료 → close/closure 결정 대기)_
+_최종 갱신: 2026-12-02 · 세션 2 (①콘텐츠: 단어형 확정, 1주차 소리 시험, Day4 = please/pleasure/pledge 제안·시험 완료 → 사용자 확정 대기 후 ②사업성)_
 
 ## 1. 프로젝트 한 줄 요약
 영어 **문장**을 읽으면 AI 발음 평가(Azure)가 한국인 특유의 혼동을 소리 단위로 잡아 보여 주는 「발음 챌린지」.
@@ -32,7 +32,9 @@ _최종 갱신: 2026-12-02 · 세션 2 (1기 기획안 ①콘텐츠: 단어형 �
   - **close: Azure는 동사 발음(kloʊz)을 정답으로 봄** → 형용사(클로스)로 읽으면 7/12 틀림 판정 → 학습자가 형용사로 읽을 위험. 제안: 'rose'·'nose'처럼 발음 하나인 단어로 교체
   - **closure를 clojer로 읽기: 0/12 잡음** — 합성 음성이 'clojer'를 제대로 못 만든 것일 수 있어 판단 보류. 코어 테스트 Measure→Mejer는 실측으로 잡힘 → 제안: closure 대신 measure(검증됨)
   - 한계: 합성 원어민 음성이라 실제 한국인 TH(예: '띵크')는 1기 전 몇 명 실측 권장
-  - 사용자에게 질문: Day4 close→rose(또는 nose), closure→measure 교체할지
+  - 사용자 의견: rose는 r이 어려워 제외, nose는 좋지만 **close/closure/college처럼 첫소리·모음이 비슷한 세 단어 묶음**을 원함
+  - **Claude 제안 Day4 = please / pleasure / pledge** (pliz / plɛʒɚ / plɛdʒ, 모두 pl로 시작, 뒤 둘은 같은 모음 ɛ, 발음 하나뿐). AI 시험 결과: 바르게 36/36 정상(오탐 0), pleasure→plejer 12/12 잡음(closure는 0/12였음), please→pleej 12/12 잡음. please 끝 z→s(pleece)는 0/12 못 잡음(원어민도 끝 z를 약하게 내서 원래 잡기 어려움, 한국인 주 오류 z→ㅈ은 잡힘). plejer로 읽은 녹음에서 pledge 칸이 near/off 4/12(드묾). 대안(미시험): fuse/fusion/huge
+  - 사용자 확정 대기
 - 참고(③④단계에서 다룰 것): 모집 오픈 12/21까지 19일, 시작 1/4까지 33일 — 앱 개발·검증·Cloudflare 연결 일정이 빠듯
 
 ## 4. 문장형 챌린지 설계 메모 (ptest 세션6 논의 — 사용자 기획안은 단어형이라 보류 가능)
@@ -42,7 +44,7 @@ _최종 갱신: 2026-12-02 · 세션 2 (1기 기획안 ①콘텐츠: 단어형 �
 - 코어 테스트에서 확인된 한국인 대표 오류: magic→mazic, Year→Ear, Measure→Mejer, Sip→Ship, Appeal→Appear, cheese 끝소리, Vest→Best, Cousin→'커진'
 
 ## 5. 미결 사항 (사용자 답 대기)
-- Day4 단어 교체(close→rose/nose, closure→measure) 여부 → 답 받으면 ②사업성으로
+- Day4 please/pleasure/pledge 확정 여부 → 답 받으면 ②사업성으로
 - 2주차 모음 5일 커리큘럼
 - **Azure 키 분리 여부:** 사용자 질문 '다른 아이디로 쓰면 무료 5시간 두 배?' → 답: 사용량 늘리려고 계정 여러 개 만드는 건 Microsoft 무료 약관 위반 소지(계정 정지 위험)라 비권장. 권장 = 같은 계정에 챌린지용 Speech 리소스 따로 만들어 사용량 분리, 부족하면 유료 S0(쓴 만큼). F0이 구독당 1개인지·S0 정확한 단가는 미확인 → Azure 가격 페이지로 확인
 - (기획안: 수료증에 등급 1~5단계 없음, Best·Focus Point 리포트로 결정됨)
