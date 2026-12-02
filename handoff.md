@@ -1,6 +1,6 @@
 # 인수인계 (handoff.md)
 
-_최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·초기 세팅)_
+_최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·초기 세팅, 환경 공유 결정)_
 
 ## 1. 프로젝트 한 줄 요약
 영어 **문장**을 읽으면 AI 발음 평가(Azure)가 한국인 특유의 혼동을 소리 단위로 잡아 보여 주는 「발음 챌린지」.
@@ -13,6 +13,7 @@ _최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·�
 
 ## 3. 확정된 결정 (✅)
 - 코어 테스트는 그대로, 챌린지는 별도 저장소(이 저장소)·별도 Cloudflare Worker `pron-challenge`·별도 DB `pron-challenge-db`
+- **클라우드 환경은 코어 테스트와 같은 'Self Test' 공유** (사용자 확인 2026-12-02). Azure·ElevenLabs 키 그대로 사용. 챌린지 사이트 배포 후 기록 내보내기 등이 필요하면 허용 호스트 `pron-challenge.pstudents.workers.dev` 추가 필요(update_environment)
 - 출발점 = 코어 테스트 코드 전체 복사 (2026-12-02, ptest main 기준). 지금은 내용이 코어 테스트와 같음(10문항 단어형)
 
 ## 4. 문장형 챌린지 설계 메모 (ptest 세션6 논의)
@@ -27,7 +28,7 @@ _최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·�
 - 결과 화면에 레벨을 보여 줄지 (코어 테스트는 점수 숨김, 단계 1~5만)
 
 ## 6. 다음 할 일
-1. **사용자: 이 저장소용 클라우드 환경 준비** — 새 세션을 열 때 저장소 `pchallenge` 선택. Azure·ElevenLabs 키는 환경('Self Test')에 저장돼 있으므로 **같은 환경을 고르면 그대로 사용 가능**(환경에 저장소 목록만 추가). 새 환경을 만들면 키를 다시 등록해야 함
+1. **사용자: 새 세션은 저장소 `pchallenge` + 환경 'Self Test'로 시작**
 2. **사용자: Cloudflare 연결** — Workers & Pages → 만들기 → Import a repository → `pchallenge` → 이름 `pron-challenge`, 빌드 `npm run build`, 배포 `npx wrangler deploy`, 프로덕션 분기 `main` → 비밀값 `AZURE_SPEECH_KEY`(코어 테스트와 같은 Azure 키 사용 가능, 무료 월 5시간 공유 주의) → 주소 `https://pron-challenge.pstudents.workers.dev`
 3. 챌린지 형식 확정 → 문장 초안 → `src/content.js` 문항 교체 → ElevenLabs로 원어민 오탐 점검 → 기준값 조정
 
