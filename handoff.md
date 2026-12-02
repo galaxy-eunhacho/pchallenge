@@ -1,0 +1,44 @@
+# 인수인계 (handoff.md)
+
+_최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·초기 세팅)_
+
+## 1. 프로젝트 한 줄 요약
+영어 **문장**을 읽으면 AI 발음 평가(Azure)가 한국인 특유의 혼동을 소리 단위로 잡아 보여 주는 「발음 챌린지」.
+자매 프로젝트 「발음 코어 진단 테스트」(`galaxy-eunhacho/ptest`, 단어 10문항, 배포 https://pron-core.pstudents.workers.dev)는 **그대로 유지**하고, 챌린지는 이 저장소에서 따로 만든다.
+
+## 2. 핵심 문서
+- `docs/core-test-handoff.md` — **코어 테스트의 전체 인수인계(복사본).** 채점 방식, Azure 검증 결과, 원어민·한국인 검증 기록, ElevenLabs 시험 결과가 다 있음. 필요한 장만 골라 읽기
+- `docs/core-test-plan.md` — 코어 테스트 기획안 (디자인 시스템 6장, 데이터 14장 등)
+- `docs/setup.md` — 파일 구조, 실행 명령, Azure·Cloudflare 설정 방법 (이름은 챌린지용으로 바꿔 둠)
+
+## 3. 확정된 결정 (✅)
+- 코어 테스트는 그대로, 챌린지는 별도 저장소(이 저장소)·별도 Cloudflare Worker `pron-challenge`·별도 DB `pron-challenge-db`
+- 출발점 = 코어 테스트 코드 전체 복사 (2026-12-02, ptest main 기준). 지금은 내용이 코어 테스트와 같음(10문항 단어형)
+
+## 4. 문장형 챌린지 설계 메모 (ptest 세션6 논의)
+- **재사용 가능:** 채점은 '단어'가 아니라 '어느 단어의 어느 소리 칸'을 보는 방식이라 문장에도 적용됨(코어 테스트 Q8 She sees cheese.가 이미 문장). 녹음·Azure 연결·Worker·D1·검증 모드(?calib/?native)·내보내기·ElevenLabs 시험 도구(`tools/poc/`)·재채점 도구·한국인 오류 지식·1분 연습·디자인
+- **다시 확인할 것:** ① 기준값(`src/scoring.js` CONFIG)은 단어로 맞춘 것 → 문장으로 원어민 오탐 재확인(ElevenLabs 재실행 + 원어민 몇 명) ② 문장에선 원어민도 소리가 바뀜(연결 발음: is she→ɪʒʃi, 문장 첫소리 She→tʃ 사례, 약하게 읽는 기능어) ③ 단어 바꿔 읽기 감지(checkOnset)는 단어 기준 → 문장에서 재검증 ④ 녹음 최대 7~10초 → 문장 길이에 맞게 ⑤ '들린 단어' 표시를 문장용으로
+- **문장 만들기 원칙(제안):** 확인 소리는 강세 받는 내용어 첫소리에 / 문장 맨 첫 단어는 피함 / 뒤에 y·sh가 오는 단어 경계 피함 / 한 문장 안에 짝 소리 둘 다(예: Sue zips…) / 문장당 확인 칸 2~4개, 6~10단어
+- 코어 테스트에서 확인된 한국인 대표 오류: magic→mazic, Year→Ear, Measure→Mejer, Sip→Ship, Appeal→Appear, cheese 끝소리, Vest→Best, Cousin→'커진'
+
+## 5. 미결 사항 (사용자 답 대기)
+- 챌린지 형식: 시간 제한? 점수 공유·순위? 단계별 난이도? 혀 꼬임 문장?
+- 문장 초안 (Claude가 만들기로 할지)
+- 결과 화면에 레벨을 보여 줄지 (코어 테스트는 점수 숨김, 단계 1~5만)
+
+## 6. 다음 할 일
+1. **사용자: 이 저장소용 클라우드 환경 준비** — 새 세션을 열 때 저장소 `pchallenge` 선택. Azure·ElevenLabs 키는 환경('Self Test')에 저장돼 있으므로 **같은 환경을 고르면 그대로 사용 가능**(환경에 저장소 목록만 추가). 새 환경을 만들면 키를 다시 등록해야 함
+2. **사용자: Cloudflare 연결** — Workers & Pages → 만들기 → Import a repository → `pchallenge` → 이름 `pron-challenge`, 빌드 `npm run build`, 배포 `npx wrangler deploy`, 프로덕션 분기 `main` → 비밀값 `AZURE_SPEECH_KEY`(코어 테스트와 같은 Azure 키 사용 가능, 무료 월 5시간 공유 주의) → 주소 `https://pron-challenge.pstudents.workers.dev`
+3. 챌린지 형식 확정 → 문장 초안 → `src/content.js` 문항 교체 → ElevenLabs로 원어민 오탐 점검 → 기준값 조정
+
+## 7. 주요 파일
+- `src/content.js` 문항·문구 / `src/scoring.js` 채점 / `src/main.js` 화면 흐름 / `src/assess.js` Azure / `src/recorder.js` 녹음
+- `worker/index.js` 서버 / `migrations/0001_init.sql` DB / `tests/` 자동 검사(`npm test` 20개 통과, `npx vite build` 통과 — 2026-12-02)
+- `public/audio/` 원어민 발음 mp3(코어 테스트 단어용) / `tools/audio/make-audio.mjs` 만드는 도구
+
+## 8. 지금까지 한 일
+- 2026-12-02: 비공개 저장소 생성, ptest main 코드 복사, Worker·DB 이름 변경, 코어 테스트 전용 문구 검토 도구(docs/copy-review, tools/copy, feedback-review) 제외, CLAUDE.md·handoff.md 작성
+
+## 9. 다음 세션 추천
+- 챌린지 형식·문장 초안 논의: **Sonnet 5.5 · medium**
+- 문장 채점 구현·ElevenLabs 재검증: **Opus 5.5 · high**
