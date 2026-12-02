@@ -1,12 +1,13 @@
 # 인수인계 (handoff.md)
 
-_최종 갱신: 2026-12-02 · 세션 2 (pchallenge 저장소 + Self Test 환경에서 준비 상태 확인 완료)_
+_최종 갱신: 2026-12-02 · 세션 2 (준비 확인 → 사용자 1기 기획안 받음, 단계별 정리 대화 1단계 진행 중)_
 
 ## 1. 프로젝트 한 줄 요약
 영어 **문장**을 읽으면 AI 발음 평가(Azure)가 한국인 특유의 혼동을 소리 단위로 잡아 보여 주는 「발음 챌린지」.
 자매 프로젝트 「발음 코어 진단 테스트」(`galaxy-eunhacho/ptest`, 단어 10문항, 배포 https://pron-core.pstudents.workers.dev)는 **그대로 유지**하고, 챌린지는 이 저장소에서 따로 만든다.
 
 ## 2. 핵심 문서
+- **`docs/challenge-plan-v1.md` — 사용자 1기 기획안 원문(2026-12-02).** 10일(1/4~1/15), 14,900원, 단어 비교 쌍, 1:1 수업 전환. 1주차 자음 5일 내용 포함
 - `docs/core-test-handoff.md` — **코어 테스트의 전체 인수인계(복사본).** 채점 방식, Azure 검증 결과, 원어민·한국인 검증 기록, ElevenLabs 시험 결과가 다 있음. 필요한 장만 골라 읽기
 - `docs/core-test-plan.md` — 코어 테스트 기획안 (디자인 시스템 6장, 데이터 14장 등)
 - `docs/setup.md` — 파일 구조, 실행 명령, Azure·Cloudflare 설정 방법 (이름은 챌린지용으로 바꿔 둠)
@@ -16,22 +17,31 @@ _최종 갱신: 2026-12-02 · 세션 2 (pchallenge 저장소 + Self Test 환경�
 - **클라우드 환경은 코어 테스트와 같은 'Self Test' 공유** (사용자 확인 2026-12-02). Azure·ElevenLabs 키 그대로 사용. 챌린지 사이트 배포 후 기록 내보내기 등이 필요하면 허용 호스트 `pron-challenge.pstudents.workers.dev` 추가 필요(update_environment)
 - 출발점 = 코어 테스트 코드 전체 복사 (2026-12-02, ptest main 기준). 지금은 내용이 코어 테스트와 같음(10문항 단어형)
 
-## 4. 문장형 챌린지 설계 메모 (ptest 세션6 논의)
+## 3-1. 단계별 정리 대화 (사용자 요청: 한꺼번에 많이 말하지 말고 단계별로)
+순서: ①콘텐츠 검토(진행 중) → ②사업성·참여 → ③리스크 → ④진행 순서(일정). 한 번에 한 단계, 핵심 3개 이내 + 질문 1~2개로.
+- **① 콘텐츠 1차 의견 (세션2):**
+  1. 기획안은 '문장'이 아니라 '단어 비교 쌍' → 코어 테스트 채점을 거의 그대로 재사용 가능(일정상 유리). 아래 4장 문장 메모는 사용자가 단어형 확정하면 보류
+  2. AI가 못 잡을 위험: 코어 테스트에서 검증된 소리 = S/Z/SH, L/R, V/B, Y, ZH, Walk/Work(ER). **미검증 = TH(Day3), W(wood·white, Day5)**. 가짜 단어 zoot·tink·dis는 AI 정답 발음 불확실, **close(동사/형용사 발음 2개)는 AI가 어느 쪽을 정답으로 볼지 모름** → 시험 필요 또는 단어 교체
+  3. 빠진 것/약한 내용: 한국인 대표 오류 **F/P·V/B 없음**(코어 테스트 Vest→Best 실측). Day5 white/right 혼동은 한국인 흔한 오류 아님(오히려 '화이트' h 추가). Day1 둘째 줄(모음 길이)은 주제와 무관. Day4 '받침처럼 끊어'는 오해 소지(받침=막고 끝, dʒ=막았다 바로 터뜨림)
+  - 사용자에게 질문: (a) 단어형으로 확정? (b) Day3 TH·Day5 W를 F/P·V/B로 바꾸거나 검증 후 유지?
+- 참고(③④단계에서 다룰 것): 모집 오픈 12/21까지 19일, 시작 1/4까지 33일 — 앱 개발·검증·Cloudflare 연결 일정이 빠듯
+
+## 4. 문장형 챌린지 설계 메모 (ptest 세션6 논의 — 사용자 기획안은 단어형이라 보류 가능)
 - **재사용 가능:** 채점은 '단어'가 아니라 '어느 단어의 어느 소리 칸'을 보는 방식이라 문장에도 적용됨(코어 테스트 Q8 She sees cheese.가 이미 문장). 녹음·Azure 연결·Worker·D1·검증 모드(?calib/?native)·내보내기·ElevenLabs 시험 도구(`tools/poc/`)·재채점 도구·한국인 오류 지식·1분 연습·디자인
 - **다시 확인할 것:** ① 기준값(`src/scoring.js` CONFIG)은 단어로 맞춘 것 → 문장으로 원어민 오탐 재확인(ElevenLabs 재실행 + 원어민 몇 명) ② 문장에선 원어민도 소리가 바뀜(연결 발음: is she→ɪʒʃi, 문장 첫소리 She→tʃ 사례, 약하게 읽는 기능어) ③ 단어 바꿔 읽기 감지(checkOnset)는 단어 기준 → 문장에서 재검증 ④ 녹음 최대 7~10초 → 문장 길이에 맞게 ⑤ '들린 단어' 표시를 문장용으로
 - **문장 만들기 원칙(제안):** 확인 소리는 강세 받는 내용어 첫소리에 / 문장 맨 첫 단어는 피함 / 뒤에 y·sh가 오는 단어 경계 피함 / 한 문장 안에 짝 소리 둘 다(예: Sue zips…) / 문장당 확인 칸 2~4개, 6~10단어
 - 코어 테스트에서 확인된 한국인 대표 오류: magic→mazic, Year→Ear, Measure→Mejer, Sip→Ship, Appeal→Appear, cheese 끝소리, Vest→Best, Cousin→'커진'
 
 ## 5. 미결 사항 (사용자 답 대기)
-- 챌린지 형식: 시간 제한? 점수 공유·순위? 단계별 난이도? 혀 꼬임 문장?
-- 문장 초안 (Claude가 만들기로 할지)
+- 3-1장 ① 콘텐츠 질문 (a)(b)
+- 2주차 모음 5일 커리큘럼
 - **Azure 키 분리 여부:** 사용자 질문 '다른 아이디로 쓰면 무료 5시간 두 배?' → 답: 사용량 늘리려고 계정 여러 개 만드는 건 Microsoft 무료 약관 위반 소지(계정 정지 위험)라 비권장. 권장 = 같은 계정에 챌린지용 Speech 리소스 따로 만들어 사용량 분리, 부족하면 유료 S0(쓴 만큼). F0이 구독당 1개인지·S0 정확한 단가는 미확인 → Azure 가격 페이지로 확인
-- 결과 화면에 레벨을 보여 줄지 (코어 테스트는 점수 숨김, 단계 1~5만)
+- (기획안: 수료증에 등급 1~5단계 없음, Best·Focus Point 리포트로 결정됨)
 
 ## 6. 다음 할 일
 1. ~~새 세션 시작~~ ✅ 세션 2에서 확인: 테스트 20개·빌드 통과, Azure·ElevenLabs 연결 정상(200)
 2. **사용자: Cloudflare 연결** — Workers & Pages → 만들기 → Import a repository → `pchallenge` → 이름 `pron-challenge`, 빌드 `npm run build`, 배포 `npx wrangler deploy`, 프로덕션 분기 `main` → 비밀값 `AZURE_SPEECH_KEY`(코어 테스트와 같은 Azure 키 사용 가능, 무료 월 5시간 공유 주의) → 주소 `https://pron-challenge.pstudents.workers.dev`
-3. 챌린지 형식 확정 → 문장 초안 → `src/content.js` 문항 교체 → ElevenLabs로 원어민 오탐 점검 → 기준값 조정
+3. 단계별 정리 대화 ①→④ 마치기 → 1주차 단어 확정 → 미검증 소리(TH·W 등) Azure/ElevenLabs 시험 → 앱을 10일 챌린지 구조(날짜별 문항·출석·리포트)로 개편
 
 ## 7. 주요 파일
 - `src/content.js` 문항·문구 / `src/scoring.js` 채점 / `src/main.js` 화면 흐름 / `src/assess.js` Azure / `src/recorder.js` 녹음
@@ -39,9 +49,10 @@ _최종 갱신: 2026-12-02 · 세션 2 (pchallenge 저장소 + Self Test 환경�
 - `public/audio/` 원어민 발음 mp3(코어 테스트 단어용) / `tools/audio/make-audio.mjs` 만드는 도구
 
 ## 8. 지금까지 한 일
+- 2026-12-02 세션 2: 사용자 1기 기획안 → docs/challenge-plan-v1.md 저장, 콘텐츠 1차 의견(3-1장)
 - 2026-12-02 세션 2: 준비 상태 점검(npm test 통과, vite build 통과, Azure 토큰·ElevenLabs API 응답 200)
 - 2026-12-02: 비공개 저장소 생성, ptest main 코드 복사, Worker·DB 이름 변경, 코어 테스트 전용 문구 검토 도구(docs/copy-review, tools/copy, feedback-review) 제외, CLAUDE.md·handoff.md 작성
 
 ## 9. 다음 세션 추천
-- 챌린지 형식·문장 초안 논의: **Sonnet 5.5 · medium**
+- 기획 정리 대화(사업성·리스크·순서): **Opus 5.5 · medium** (판단 위주, 코드 작업 적음)
 - 문장 채점 구현·ElevenLabs 재검증: **Opus 5.5 · high**
