@@ -1,6 +1,6 @@
 # 인수인계 (handoff.md)
 
-_최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·초기 세팅, 환경 공유 결정)_
+_최종 갱신: 2026-12-02 · 세션 2 (pchallenge 저장소 + Self Test 환경에서 준비 상태 확인 완료)_
 
 ## 1. 프로젝트 한 줄 요약
 영어 **문장**을 읽으면 AI 발음 평가(Azure)가 한국인 특유의 혼동을 소리 단위로 잡아 보여 주는 「발음 챌린지」.
@@ -29,7 +29,7 @@ _최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·�
 - 결과 화면에 레벨을 보여 줄지 (코어 테스트는 점수 숨김, 단계 1~5만)
 
 ## 6. 다음 할 일
-1. **사용자: 새 세션은 저장소 `pchallenge` + 환경 'Self Test'로 시작**
+1. ~~새 세션 시작~~ ✅ 세션 2에서 확인: 테스트 20개·빌드 통과, Azure·ElevenLabs 연결 정상(200)
 2. **사용자: Cloudflare 연결** — Workers & Pages → 만들기 → Import a repository → `pchallenge` → 이름 `pron-challenge`, 빌드 `npm run build`, 배포 `npx wrangler deploy`, 프로덕션 분기 `main` → 비밀값 `AZURE_SPEECH_KEY`(코어 테스트와 같은 Azure 키 사용 가능, 무료 월 5시간 공유 주의) → 주소 `https://pron-challenge.pstudents.workers.dev`
 3. 챌린지 형식 확정 → 문장 초안 → `src/content.js` 문항 교체 → ElevenLabs로 원어민 오탐 점검 → 기준값 조정
 
@@ -39,6 +39,7 @@ _최종 갱신: 2026-12-02 · 세션 1 (ptest 세션6에서 저장소 생성·�
 - `public/audio/` 원어민 발음 mp3(코어 테스트 단어용) / `tools/audio/make-audio.mjs` 만드는 도구
 
 ## 8. 지금까지 한 일
+- 2026-12-02 세션 2: 준비 상태 점검(npm test 통과, vite build 통과, Azure 토큰·ElevenLabs API 응답 200)
 - 2026-12-02: 비공개 저장소 생성, ptest main 코드 복사, Worker·DB 이름 변경, 코어 테스트 전용 문구 검토 도구(docs/copy-review, tools/copy, feedback-review) 제외, CLAUDE.md·handoff.md 작성
 
 ## 9. 다음 세션 추천
